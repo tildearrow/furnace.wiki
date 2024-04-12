@@ -10,7 +10,6 @@ Furnace does not currently have a ROM export (it is planned for 0.7), but there 
 
 * [furnace2asm](https://github.com/ZoomTen/furnace2asm) - **Pokémon Gen 1 & 2 specific**; converts .fur files to Pokemon sound driver data. (Game Boy)
 * [fur2uge](https://github.com/potatoTeto/fur2uge) - converts .fur files to .uge files for use with hUGEtracker/driver and GB Studio. (Game Boy)
-- [fur2uge](https://github.com/potatoTeto/fur2uge): converts .fur files to .uge (hUGETracker file format).
 
 ### convert from .vgm
 
