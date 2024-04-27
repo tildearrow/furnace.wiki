@@ -15,7 +15,6 @@ Furnace does not currently have a ROM export (it is planned for 0.7), but there 
 
 * [vgm2gbs](https://github.com/nununoisy/vgm2gbs) - converts Furnace vgm exports to gbs for hardware playback. (Game Boy)
 * [vgm2gbsfx](https://github.com/untoxa/VGM2GBSFX) - convert Furnace vgm exports to lightweight register commands for sound effects (Game Boy)
-* [VgmGbStudionator](https://github.com/potatoTeto/VgmGbStudionator) - optimize Furnace vgm exports for sound effects to use with GBDK / GB Studio (Game Boy)
 
 ### convert into furnace
 
@@ -25,3 +24,7 @@ Furnace does not currently have a ROM export (it is planned for 0.7), but there 
 ## libraries
 
 * [chipchune](https://github.com/ZoomTen/chipchune/) - **WORK IN PROGRESS**; library for parsing chiptune tracker formats, only furnace has the most progress for now
+
+## misc tools
+
+* [VgmGbStudionator](https://github.com/potatoTeto/VgmGbStudionator) - optimize Furnace vgm exports for sound effects to use with GBDK / GB Studio (Game Boy)
