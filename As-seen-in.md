@@ -6,4 +6,4 @@
 # demos
 
 * [The Furnace Posse - koolnESS](https://www.pouet.net/prod.php?which=96920)
-* [AYCE - twin](https://www.pouet.net/prod.php?which=97213)
+* [AYCE - twin (cover)](https://www.pouet.net/prod.php?which=97213)
