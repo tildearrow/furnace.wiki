@@ -12,12 +12,14 @@
 - Atari AMY: 64-voice additive synthesizer with [complete docs](https://atarimuseum.ctrl-alt-rees.com/computers/8bits/xl/ASG/Chips/AMY/index.html), but no emulation material
 - NEC uPD1771c (Super Casette Vision): An MCU with an embedded ROM. Imperfect emulation on MAME
 - Sega 32X PWM: A pair of DACs with software-mixed audio. The Gameboy Advance is already a precedent for a variable number of software-mixed voices into two hardware outputs
+- N64 RSP: Same as prior
 - Yamaha SCSP (Sega Saturn): Too overwhelming to understand or implement
 - Yamaha YMF278B OPL4: 24-voice CD-quality PCM chip with an embedded OPL3. The fork with it needed lots of improvements and fixes but hasn't been worked on in a few years, and the code needs to be completely redone
 - Astrocade PSG: Limited capabilities, and too few potential users
 - Mountain Computer Music System: Barebones 16-voice wavetable synth of 256x256 waves, as a pair of sound cards for the Apple II. Only used for professional music production software, and easily imitated with an ES5503
 - Signetics 2636: Used in the Century Electronics CVS arcade system and a few small home consoles. CVS games use pulse widths and other quirks
 - Yamaha YMF288 OPN3/EPSM: Same as the YM2608, but without the ADPCM or CSM. Any importers or converters from FamiStudio or other places should target their EPSM data to a YM2608
+- OPP: Differences between OPM and OPP are extremely insignificant
 ## Arcade and pinball:
 - Stern BSMT2000: A masked-ROM version of the TMS320C15 DSP, used as a 12-voice sample chip. Needs a ROM to work
 - Yamaha YMF271: Same reason as SCSP, and also inferior emulation despite being in the VGM spec
@@ -30,5 +32,7 @@
 - "Exidy SFX" or "Exidy SFX + PSG": Netlist circuitry that's equivalent to a 3x PC Speaker, via a Motorola MC6840 PIT for the square waves and a 128-bit Motorola MC14562 shift register for the noise
 ## Other
 - Konami K054539, Acorn Archimedes VIDC, Macintosh, Gaelco, Brezzasoft Vrender0, Imagetek I5000, : Easily redundant with generic PCM DACs or a YMZ280B, while the Macintosh is specifically redundant with the Amiga Paula and the I5000 is redundant with QSound
-- Software-based sound DSPs (Atari Jerry, N64, Atari STe): Only the GBA and maybe the 32X are exceptions
-- Yamaha SMAF chips: An entire community was invested in emulation and reverse engineering projects, with their furthest progress being manual interfaces to the chips. No reverse-engineering was done on the official emulation cores
+- Software-based sound DSPs (Atari Jerry, N64, Atari STe, 32x): The GBA is an exception due to having features specific to it, but these are all CPU-driven softmixed audio
+- Yamaha SMAF chips (MA-series): An entire community was invested in emulation and reverse engineering projects, with their furthest progress being manual interfaces to the chips. No reverse-engineering was done on the official emulation cores
+- MT32 / LA32, Sound Canvas, other MIDI modules: Furnace is not intended to be a tracker for any MIDI devices, rather being intended for being able to directly drive sound chips. There are multiple issues with implementing devices like these, such as lack of control over what the hardware does, along with requiring copyrighted data and code
+- PICO-8, Voxatron, Picotron, TIC-80: Lack of control over sound, same as MIDI in this regard
