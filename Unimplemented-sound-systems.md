@@ -2,7 +2,7 @@
 
 ## Keyboard synthesizers
 - Roland linear arithmetic (D-50, MT-32, etc): Preliminary support on MAME
-- NEC uPD933 (Casio phase distortion): Only recently marked "okay" on MAME
+- NEC uPD933 (Casio phase distortion): Only recently marked "good" on MAME
 - Yamaha's pre-FM digital chips (YM1019, YM1104, YM1105, IG10771): No reverse-engineering efforts or adequate documentation, extremely obscure, mostly high-length wavetable chips
 - Curtis CEM3394 and National Semiconductor MM5837 (several analog-subtractive synths, Sente arcade machines): MAME support only recently became mostly complete. Sente games use it more like a 2x SID
 - Yamaha DX7: Monotimbral, meaning only one unique instrument is active at a time, and 16 voices means 16 instances of only one instrument can be active at a time
@@ -32,7 +32,7 @@
 - "Exidy SFX" or "Exidy SFX + PSG": Netlist circuitry that's equivalent to a 3x PC Speaker, via a Motorola MC6840 PIT for the square waves and a 128-bit Motorola MC14562 shift register for the noise
 ## Other
 - Konami K054539, Acorn Archimedes VIDC, Macintosh, Gaelco, Brezzasoft Vrender0, Imagetek I5000, : Easily redundant with generic PCM DACs or a YMZ280B, while the Macintosh is specifically redundant with the Amiga Paula and the I5000 is redundant with QSound
-- Software-based sound DSPs (Atari Jerry, N64, Atari STe, 32x): The GBA is an exception due to having features specific to it, but these are all CPU-driven softmixed audio. The Jerry is said to have "FM, wavetable, PCM" but those are advertised driver functions. The N64 is said to have 100 PCM channels, but that's theoretical and assumes that each output stream takes a maximum of 1% CPU time.
+- Software-based sound DSPs (Atari Jerry, N64, Atari STe, 32x): The GBA is an exception due to having features specific to it, but these are all CPU-driven softmixed audio. The Jerry is said to have "FM, wavetable, PCM" but those are advertised driver functions. The N64 is said to have 100 PCM channels, but that's theoretical and assumes that each output stream takes a maximum of 1% processing load.
 - Yamaha SMAF chips (MA-series): An entire community was invested in emulation and reverse engineering projects, with their furthest progress being manual interfaces to the chips. No reverse-engineering was done on the official emulation cores
 - MT32 / LA32, Sound Canvas, other MIDI modules: Furnace is not intended to be a tracker for any MIDI devices, rather being intended for being able to directly drive sound chips. There are multiple issues with implementing devices like these, such as lack of control over what the hardware does, along with requiring copyrighted data and code
 - PICO-8, Voxatron, Picotron, TIC-80: Lack of control over sound, same as MIDI in this regard
