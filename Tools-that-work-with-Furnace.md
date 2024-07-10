@@ -3,6 +3,7 @@ Furnace does not currently have a ROM export (it is planned for 0.7), but there 
 ## sound drivers
 
 * [Zsound](https://github.com/ZeroByteOrg/zsound) - Furnace exports to this format natively! (Commander X16)
+* [TIunA](https://github.com/AYCEdemo/twin-tiuna) - the pitch perfect sound driver for the VCS. Furnace also exports natively to this format from version 0.6.5. (Atari 2600)
 
 ## converters
 
