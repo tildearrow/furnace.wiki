@@ -13,7 +13,7 @@
 - Atari AMY: 64-voice additive synthesizer with [complete docs](https://atarimuseum.ctrl-alt-rees.com/computers/8bits/xl/ASG/Chips/AMY/index.html), but no emulation material.
 - NEC uPD1771c (Super Casette Vision): An MCU with an embedded ROM. Imperfect emulation on MAME.
 - Yamaha SCSP (Sega Saturn): Too overwhelming to understand or implement.
-- Yamaha YMF278B OPL4: 24-voice CD-quality PCM chip with an embedded OPL3. The fork with it needed lots of improvements and fixes but hasn't been worked on in a few years, and the code needs to be completely redone.
+- Yamaha YMF278B OPL4: 24-voice CD-quality PCM chip with an embedded OPL3. The fork with it was redone, and now under review and tweaks in the pull request (https://github.com/tildearrow/furnace/pull/2017).
 - Astrocade PSG: Limited capabilities, and too few potential users.
 - Mountain Computer Music System: Barebones 16-voice wavetable synth of 8-bit 256-length waves, as a pair of sound cards for the Apple II. Only used for professional music production software, and easily imitated with an ES5503.
 - Signetics 2636: Used in the Century Electronics CVS arcade system and a few small home consoles. CVS games use pulse widths and other quirks.
