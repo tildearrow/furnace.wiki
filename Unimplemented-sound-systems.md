@@ -27,7 +27,7 @@
 - OKI MSM5205: Planned.
 - Williams-Bally DCS sound system: That's a codec, not an actual custom circuitry. The hardware is (initially) an ADSP-2105 processor running an engine that can do up to 4 simultaneous sounds.
 - Namco C352, Ricoh RF5C400, Taito ZSG-1, IGS ICS2115, Hyper Neo Geo 64, Yamaha AICA, Eolith QS1000, other >24 voice hi-fi PCM chips: Redundant with the ES5506, but the PlayStation SPU might have features that stand out. The only exception is the OPL4 (and therefore the MultiPCM)
-- SNK Wave: Equivalent to the Commdore PET, but the wave is 3-bit instead of 1-bit.
+- SNK Wave: Equivalent to the Commodore PET, but the wave is 3-bit instead of 1-bit. Easily imitated with a generic DAC or a certain wavetable chip
 - "Exidy SFX" or "Exidy SFX + PSG" (Exidy and Stern games): A netlist PCB that's equivalent to a 3x PC Speaker, via a Motorola MC6840 PIT for the square waves and a 128-bit Motorola MC14562 shift register for the noise.
 ## Other
 - Konami K054539, Acorn Archimedes VIDC, Macintosh, Gaelco, Brezzasoft Vrender0, Imagetek I5000: Easily redundant with generic PCM DACs or a YMZ280B, while the Macintosh is specifically redundant with the Amiga Paula and the I5000 is redundant with QSound.
