@@ -19,6 +19,7 @@
 - Signetics 2636: Used in the Century Electronics CVS arcade system and a few small home consoles. CVS games use pulse widths and other quirks.
 - Yamaha YMF288 OPN3/EPSM: Same as the YM2608, but without the ADPCM or CSM. Any importers or converters from FamiStudio or other places should target their EPSM data to a YM2608.
 - OPP: Differences between OPM and OPP are extremely insignificant.
+- RCA CDP1869 (Cidelsa arcade games, Comx-35): The TED, but dumbed-down.
 ## Arcade and pinball
 - Stern BSMT2000: A masked-ROM version of the TMS320C15 DSP, used as a 12-voice sample chip. Needs a ROM to work.
 - Yamaha YMF271: Same reason as SCSP, and also inferior emulation outside of PCM despite being in the VGM spec.
