@@ -11,7 +11,7 @@
 - L7A1045 L6028 DSP-A (Akai MPC3000, Hyper Neo Geo 64): Explained down below.
 ## Computers and consoles
 - Atari AMY: 64-voice additive synthesizer with [complete docs](https://atarimuseum.ctrl-alt-rees.com/computers/8bits/xl/ASG/Chips/AMY/index.html), but no emulation material.
-- NEC uPD1771c (Super Casette Vision): An MCU with an embedded ROM. Imperfect emulation on MAME.
+- NEC uPD1771c (Super Casette Vision): An MCU with an embedded ROM. Imperfect emulation on MAME. [Pull request to be merged.](https://github.com/tildearrow/furnace/pull/2087)
 - Yamaha SCSP (Sega Saturn): Too overwhelming to understand or implement.
 - Yamaha YMF278B OPL4: 24-voice CD-quality PCM chip with an embedded OPL3. The fork with it was redone, and now under review and tweaks in the pull request (https://github.com/tildearrow/furnace/pull/2017).
 - Astrocade PSG: Limited capabilities, and too few potential users.
