@@ -4,6 +4,7 @@
 - Roland linear arithmetic (D-50, MT-32, etc): Preliminary support on MAME.
 - NEC uPD933 (Casio phase distortion): Only recently marked "good" on MAME.
 - Yamaha's pre-FM digital chips (YM1019, YM1104, YM1105, IG10771): No reverse-engineering efforts or adequate documentation, extremely obscure, mostly high-length wavetable chips.
+- Curtis CEM3374 (Zaccaria pinballs starting from Clown, Oberheim Matrix synths): Way more barebones analog dual-VCO that can do triangle and saw. Documented at https://www.synfo.nl/datasheets/CEM3374.pdf. The SID can already do everything that the CEM3374 natively can.
 - Curtis CEM3394 and National Semiconductor MM5837 (several analog-subtractive synths, Sente arcade machines): MAME support only recently became mostly complete. Sente games use it more like a 2x SID.
 - Yamaha DX7: Monotimbral, meaning only one unique instrument is active at a time, and 16 voices only means 16 instances of the same instrument.
 - STMicro M114S (Amstrad CKX100, several European (mainly Italian) synthesizers and organs, Zaccaria pinballs as Mr. Game): Inadequate emulation and only on PinMAME. Its main selling point is wave morphing, which can already be done in the wavetable tab of the instrument editor.
