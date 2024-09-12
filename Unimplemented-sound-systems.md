@@ -8,7 +8,6 @@
 - Curtis CEM3394 and National Semiconductor MM5837 (several analog-subtractive synths, Sente arcade machines): MAME support only recently became mostly complete. Sente games use it more like a 2x SID.
 - Yamaha DX7: Monotimbral, meaning only one unique instrument is active at a time, and 16 voices only means 16 instances of the same instrument.
 - STMicro M114S (Amstrad CKX100, several European (mainly Italian) synthesizers and organs, Zaccaria pinballs as Mr. Game): Inadequate emulation and only on PinMAME. Its main selling point is wave morphing, which can already be done in the wavetable tab of the instrument editor.
-- Yamaha YMW258-F GEW8 (Sega 315-5560 MultiPCM, earlier Yamaha MU series): Almost the same as the PCM part of the YMF278B, and same reason.
 - L7A1045 L6028 DSP-A (Akai MPC3000, Hyper Neo Geo 64): Explained down below.
 ## Computers and consoles
 - Atari AMY: 64-voice additive synthesizer with [complete docs](https://atarimuseum.ctrl-alt-rees.com/computers/8bits/xl/ASG/Chips/AMY/index.html), but no emulation material.
