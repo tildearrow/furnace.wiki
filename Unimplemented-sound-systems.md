@@ -37,3 +37,4 @@
 - Yamaha SMAF chips (MA-series): An entire community was invested in emulation and reverse engineering projects, with their furthest progress being manual interfaces to the chips. No reverse-engineering was done on the official emulation cores.
 - MT32 / LA32, Sound Canvas, other MIDI modules: Furnace is not intended to be a tracker for any MIDI devices, rather being intended for being able to directly drive sound chips. There are multiple issues with implementing devices like these, such as lack of control over what the hardware does, along with requiring copyrighted data and code.
 - PICO-8, Voxatron, Picotron, TIC-80: Lack of control over sound, same as MIDI in this regard.
+- KR580VI53 (a 3-channel sound system using Soviet clone of Intel 8253 timer found in Vector-06C): can easily be imitated by using 3 PC speakers.
