@@ -1,0 +1,213 @@
+# Developer information/guides
+## guides
+<details><summary>Adding a UI window</summary>  <!--do i have to resort to inline html for this?-->
+  
+Files to modify:
+- `CMakeLists.txt`
+- `src/gui/doAction.cpp`
+- `src/gui/gui.cpp`
+- `src/gui/gui.h`
+- `src/gui/guiConst.cpp`
+
+
+***
+1. create a C++ source file in `src/gui/` for your window (e.g. `src/gui/myWindow.cpp`)
+2. add that file to the CMakeLists (starting from line 889, in alphabetical order with the other windows)
+```.patch
+...
+src/gui/mixer.cpp
+src/gui/midiMap.cpp
++ src/gui/myWindow.cpp
+src/gui/newSong.cpp
+...
+```
+3. in `src/gui/gui.h`:  
+  a. add an entry for your window in the `FurnaceGUIWindows` enum (at the end, before `GUI_WINDOW_SPOILER`)
+```.patch
+...
+  GUI_WINDOW_CS_PLAYER,
+  GUI_WINDOW_USER_PRESETS,
++ GUI_WINDOW_MY_WINDOW,
+  GUI_WINDOW_SPOILER
+};
+...
+```
+  b. add an entry for your window in the `FurnaceGUIActions` enum (last `GUI_ACTION_WINDOW_*`, before `GUI_ACTION_COLLAPSE_WINDOW`)
+```.patch
+...
+  GUI_ACTION_WINDOW_CS_PLAYER,
+  GUI_ACTION_WINDOW_USER_PRESETS,
++ GUI_ACTION_WINDOW_MY_WINDOW,
+
+  GUI_ACTION_COLLAPSE_WINDOW,
+...
+```
+  c. add a boolean for the window open state in the `FuranceGUI` class (last `*Open`)
+```.patch
+...
+  bool subSongsOpen, findOpen, spoilerOpen, patManagerOpen, sysManagerOpen, clockOpen, speedOpen;
+- bool groovesOpen, xyOscOpen, memoryOpen, csPlayerOpen, cvOpen, userPresetsOpen;
++ bool groovesOpen, xyOscOpen, memoryOpen, csPlayerOpen, cvOpen, userPresetsOpen, myWindowOpen;
+...
+```
+  d. add the function declaration for drawing your window in the `FurnaceGUI` class (last `void draw*()`, before `void drawSystemChannelInfo(const DivSysDef* whichDef);`)
+```.patch
+...
+  void drawXYOsc();
+  void drawUserPresets();
++ void drawMyWindow();
+  void drawSystemChannelInfo(const DivSysDef* whichDef);
+...
+```
+4. in `src/gui/doAcrion.cpp`:  
+  a. add the case for your window's action in the switch in the `doAction(int what)` function (last `case GUI_ACTION_WINDOW_*`, before `case GUI_ACTION_COLLAPSE_WINDOW`)
+```.patch
+...
+    case GUI_ACTION_WINDOW_USER_PRESETS:
+      nextWindow=GUI_WINDOW_USER_PRESETS;
+      break;
++   case GUI_ACTION_WINDOW_MY_WINDOW:
++     nextWindow=GUI_WINDOW_MY_WINDOW;
++     break;
+    
+    case GUI_ACTION_COLLAPSE_WINDOW:
+...
+```
+  b. add the case for the action of closing your window in the same function **but** in the nested switch for the `GUI_ACTION_CLOSE_WINDOW` case (last `case GUI_WINDOW_*`, before `default:`)
+```.patch
+...
+    case GUI_ACTION_CLOSE_WINDOW:
+      switch (curWindow) {
+...
+        case GUI_WINDOW_USER_PRESETS:
+          userPresetsOpen=false;
++       case GUI_WINDOW_MY_WINDOW:
++         myWindowOpen=false;
+        default:
+...
+```
+5. in `src/gui/guiConst.cpp` add the action definition for your window in the `guiAction[GUI_ACTION_MAX]` array (last `D("WINDOW_*`, before `D("COLLAPSE_WINDOW...`)
+```.patch
+...
+  D("WINDOW_USER_PRESETS", _N("User Presets"), 0),
++ D("WINDOW_MY_WINDOW", _N("My Window"), 0),
+
+  D("COLLAPSE_WINDOW", _N("Collapse/expand current window"), 0),
+...
+```
+6. in `src/gui/gui.cpp`:  
+  a. declare your window's metric in the `loop()` function (last `DECLARE_METRIC(*)`, before `DECLARE_METRIC(popup)`)
+```.patch
+...
+  DECLARE_METRIC(userPresets)
++ DECLARE_METRIC(myWindow)
+  DECLARE_METRIC(popup)
+...
+```
+  b. add the `IMPORT_CLOSE` for your window <!--CHANGE THIS--> in the `if (pendingLayoutImportStep==0) {` statement (last `IMPORT_CLOSE(*)`)
+```.patch
+...
+        IMPORT_CLOSE(csPlayerOpen);
+        IMPORT_CLOSE(userPresetsOpen);
++       IMPORT_CLOSE(myWindowOpen);
+      } else if (pendingLayoutImportStep==1) {
+...
+```
+  c. add the menu item for your window  
+  notes:
+  - depending on the type of your window, this may be optional, even unnecessary  
+  - the location of the menu item also may depend on your window type. for this guide the entry is added at the end, in the "window" menu, not belonging to any category)  
+```.patch
+...
+        if (ImGui::MenuItem(_("piano/input pad"),BIND_FOR(GUI_ACTION_WINDOW_PIANO),pianoOpen)) pianoOpen=!pianoOpen;
++       if (ImGui::MenuItem(_("my window"),BIND_FOR(GUI_ACTION_MY_WINDOW),myWindowOpen)) myWindowOpen=!myWindowOpen;
+        if (spoilerOpen) if (ImGui::MenuItem(_("spoiler"),NULL,spoilerOpen)) spoilerOpen=!spoilerOpen;
+...
+```
+  d. add the metric measurement macros for your window (last `MEASURE(*)`)  
+  note for mobile ui:
+  - if your window belongs to a scene, the `MEASURE(...)` statement should be inside the case for that scene. for this guide, it does not
+```.patch
+...
+    if (mobileUI) {
+...
+      MEASURE(userPresets,drawUserPresets());
+      MEASURE(patManager,drawPatManager());
++     MEASURE(myWindow,drawMyWindow());
+...
+```
+<!--any reason why patManager is last for mobile ui?-->
+```.patch
+...
+    } else {
+...
+      MEASURE(effectList,drawEffectList());
+      MEASURE(userPresets,drawUserPresets());
++     MEASURE(myWindow,drawMyWindow());
+...
+```
+  e. get the state of your window from the config (last `*Open=e->getConfBool("*Open",false);`
+```.patch
+...
+  spoilerOpen=e->getConfBool("spoilerOpen",false);
+  userPresetsOpen=e->getConfBool("userPresetsOpen",false);
++ myWindowOpen=e->getConfBool("myWindowOpen",false);
+...
+```
+  f. set the state of your window in the config (last `conf.set("*Open",*Open);`)
+```.patch
+...
+  conf.set("spoilerOpen",spoilerOpen);
+  conf.set("userPresetsOpen",userPresetsOpen);
++ conf.set("myWindowOpen",myWindowOpen);
+...
+```
+  g. initialize the bool for your window state in the class constructor (last `*Open(...)`)
+```.patch
+...
+  cvOpen(false),
+  userPresetsOpen(false),
++ myWindowOpen(false),
+...
+```
+7. in `src/gui/myWindow.cpp`:  
+  a. add this template code for a generic Furnace window
+```.c++
+/**
+ * Furnace Tracker - multi-system chiptune tracker
+ * Copyright (C) 2021-2024 tildearrow and contributors
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program; if not, write to the Free Software Foundation, Inc.,
+ * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+ */
+
+#include "gui.h"
+#include "imgui.h"
+
+void FurnaceGUI::drawMyWindow() {
+  if (nextWindow==GUI_WINDOW_MY_WINDOW) {
+    myWindowOpen=true;
+    ImGui::SetNextWindowFocus();
+    nextWindow=GUI_WINDOW_NOTHING;
+  }
+  if (!myWindowOpen) return;
+  if (ImGui::Begin("My Window",&myWindowOpen,globalWinFlags,_("My Window"))) {
+    // your window code here
+  }
+  if (ImGui::IsWindowFocused(ImGuiFocusedFlags_ChildWindows)) curWindow=GUI_WINDOW_MY_WINDOW;
+  ImGui::End();
+}
+```
+  b. modify it to add your stuff!
+</details>
