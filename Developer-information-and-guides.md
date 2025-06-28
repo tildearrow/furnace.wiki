@@ -1,4 +1,7 @@
-(note: this page is a work in progress!)
+__initial notes__:
+- this page is a work in progress!
+- the guides assume you are familiar with C++, have an environment set up and can compile furnace from source
+- the guides are (currently) written by one person, with minimal proof-checking
 # guides
 <details><summary>Adding a UI window</summary>  <!--do i have to resort to inline html for this?-->
   
@@ -84,12 +87,15 @@ src/gui/newSong.cpp
     ...
             case GUI_WINDOW_USER_PRESETS:
               userPresetsOpen=false;
+              break;
     +       case GUI_WINDOW_MY_WINDOW:
     +         myWindowOpen=false;
+    +         break;
             default:
     ...
     ```
-5. in `src/gui/guiConst.cpp` add the action definition for your window in the `guiAction[GUI_ACTION_MAX]` array (last `D("WINDOW_*`, before `D("COLLAPSE_WINDOW...`)
+5. in `src/gui/guiConst.cpp`:
+    1. add the action definition for your window in the `guiAction[GUI_ACTION_MAX]` array (last `D("WINDOW_*`, before `D("COLLAPSE_WINDOW...`)
     ```patch
     ...
       D("WINDOW_USER_PRESETS", _N("User Presets"), 0),
@@ -98,6 +104,9 @@ src/gui/newSong.cpp
       D("COLLAPSE_WINDOW", _N("Collapse/expand current window"), 0),
     ...
     ```
+    __note__:
+      - the last parameter of the `D()` macro defines the default keyboard bind for the window. its an integer in the `MODIFIER_KEY|REGUALR_KEY` format, where `MODIFIER_KEY` is a `FURKMOD_*` macro and `REGULAR_KEY` is an enumerator from `SDL_KeyCode`.
+            for example - <kbd>Ctrl</kbd>+<kbd>Z</kbd> is `FURKMOD_CMD|SDL_z`.
 6. in `src/gui/gui.cpp`:  
     1. declare your window's metric in the `loop()` function (last `DECLARE_METRIC(*)`, before `DECLARE_METRIC(popup)`)
     ```patch
@@ -117,7 +126,7 @@ src/gui/newSong.cpp
     ...
     ```
     3. add the menu item for your window  
-      notes:
+      __notes__:
           - depending on the type of your window, this may be optional, even unnecessary  
           - the location of the menu item also may depend on your window type. for this guide the entry is added at the end, in the "window"         menu, not belonging to any category)
     ```patch
@@ -128,7 +137,7 @@ src/gui/newSong.cpp
     ...
     ```
     4. add the metric measurement macros for your window (last `MEASURE(*)`)  
-      note for mobile ui:
+      __note for mobile ui__:
           - if your window belongs to a scene, the `MEASURE(...)` statement should be inside the case for that scene. for this guide, it does not
     ```patch
     ...
@@ -178,7 +187,7 @@ src/gui/newSong.cpp
     ```c++
     /**
      * Furnace Tracker - multi-system chiptune tracker
-     * Copyright (C) 2021-2024 tildearrow and contributors
+     * Copyright (C) 2021-2025 tildearrow and contributors
      *
      * This program is free software; you can redistribute it and/or modify
      * it under the terms of the GNU General Public License as published by
@@ -196,7 +205,6 @@ src/gui/newSong.cpp
      */
     
     #include "gui.h"
-    #include "imgui.h"
     
     void FurnaceGUI::drawMyWindow() {
       if (nextWindow==GUI_WINDOW_MY_WINDOW) {
