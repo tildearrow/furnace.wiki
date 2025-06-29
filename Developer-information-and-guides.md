@@ -3,7 +3,7 @@ __initial notes__:
 - the guides assume you are familiar with C++, have an environment set up and can compile furnace from source
 - the guides are (currently) written by one person, with minimal proof-checking
 # guides
-<details><summary>Adding a UI window</summary>  <!--do i have to resort to inline html for this?-->
+<details><summary><b>Adding a UI window</b></summary>  <!--do i have to resort to inline html for this?-->
   
 Files to modify:
 - `CMakeLists.txt`
@@ -221,4 +221,77 @@ src/gui/newSong.cpp
     }
     ```
     2. modify it to add your stuff!
+</details>
+<details><summary><b>Adding an effect (WIP)</b></summary>
+
+Files to modify:
+- `src/engine/dispatch.h`
+- `src/engine/playback.cpp`
+- `src/engine/sysDef.h`
+- `src/gui/guiConst.cpp`
+- the engine platform file(s) for the chip(s) the effect applies to
+
+
+***
+1. in `src/engine/dispatch.h`, add the dispatch command for the effect in the `DivDispatchCmds` enum (last `DIV_CMD_*`, before `DIV_CMD_MAX`)
+```patch
+...
+  DIV_CMD_FM_FMS2,
+  DIV_CMD_FM_AMS2,
++
++ DIV_CMD_MY_EFFECT,
+
+  DIV_CMD_MAX
+...
+```
+2. in `src/engine/playback.cpp`, add the name of the new dispatch command in the `cmdName` array
+```patch
+...
+  "FM_FMS2",
+  "FM_AMS2",
++
++ "MY_EFFECT"
+};
+...
+```
+3. pick an appropriate effect number (TODO: elaborate?)
+4. in `src/engine/sysDef.h`, add the effect handler map in the system definition(s) of the chip(s).
+
+    an effect handler map is defined as `std::unordered_map<unsigned char,const EffectHandler> EffectHandlerMap`
+
+    e.g. `{0x10, {DIV_CMD_MY_EFFECT, "10xx: does my effect"}}`
+
+    __note__:
+      - if the chip has many effects which are shared with many other chps, the vector of the handler maps may be defined externally (e.g. `fmOPNPostEffectHandlerMap`)
+
+
+    a typical effects definition in a system definition may look like
+```patch
+...
+    {
++     {0x10, {DIV_CMD_MY_EFFECT, "10xx: does my effect"}},
+    }
+...
+```
+5. in the dispatch platform code of the chip(s), in the `dispatch(DivCommand c)` function, add the case for the effect's command.
+
+    this really depends on the chip, and the effect.
+
+    a typical case may look like:
+```patch
+...
+    case DIV_CMD_MACRO_ON:
+      chan[c.chan].std.mask(c.value,false);
+      break;
++   case DIV_CMD_MY_EFFECT:
++     chan[c.chan].myParameter=c.value;
++     // extra command handling code here...
++     break;
+    default:
+      break;
+...
+```
+6. if the effect has an undesired color, in `src/gui/guiConst.cpp`,  change it in the `fxColors` array
+
+    this step may not be necessary, as some effect number ranges have valid colors <!--TODO: reword-->
 </details>
