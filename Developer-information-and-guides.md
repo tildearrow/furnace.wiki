@@ -222,7 +222,7 @@ src/gui/newSong.cpp
     ```
     2. modify it to add your stuff!
 </details>
-<details><summary><b>Adding an effect (WIP)</b></summary>
+<details><summary><b>Adding a system effect (WIP)</b></summary>
 
 Files to modify:
 - `src/engine/dispatch.h`
