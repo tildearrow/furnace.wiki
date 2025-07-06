@@ -3,9 +3,12 @@ __initial notes__:
 - the guides assume you are familiar with C++, have an environment set up and can compile furnace from source
 - the guides are (currently) written by one person, with minimal proof-checking
 # guides
-<details><summary><b>Adding a UI window</b></summary>  <!--do i have to resort to inline html for this?-->
-  
+## Adding a UI window
+
+
+<details><summary>expand...</summary>
 Files to modify:
+
 - `CMakeLists.txt`
 - `src/gui/doAction.cpp`
 - `src/gui/gui.cpp`
@@ -222,7 +225,11 @@ src/gui/newSong.cpp
     ```
     2. modify it to add your stuff!
 </details>
-<details><summary><b>Adding a system effect (WIP)</b></summary>
+
+## Adding a system effect
+
+
+<details><summary>expand...</summary>
 
 Files to modify:
 - `src/engine/dispatch.h`
