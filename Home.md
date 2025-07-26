@@ -1,5 +1,5 @@
 # Welcome to the Furnace wiki!
 
-this wiki hosts a variety of user guides and developer information (especially Furnace internals).
+* This wiki hosts a variety of user guides and developer information (Especially Furnace Internals).
 
-if you're looking for the manual, see [here](https://github.com/tildearrow/furnace/tree/master/doc) or look at manual.pdf in your Furnace installation.
+* If you're looking for the manual, see in [(Click on me)](https://github.com/tildearrow/furnace/tree/master/doc) or look at manual.pdf in your Furnace folder.
