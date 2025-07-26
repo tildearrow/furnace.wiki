@@ -19,6 +19,7 @@ Furnace does not currently have a ROM export (it is planned for 0.7), but there 
 * [vgmtools](https://github.com/vgmrips/vgmtools/releases/tag/0.1) - not exactly converter, but can be used in exported furnace vgm.
 * [vgm2smps](https://github.com/Ivan-YO/vgm2smps/releases/tag/v0.8) - converts Furnace VGM exports to SMPS in sonic 1. (Sega Genesis)
 * [vgm2mid](https://vgmrips.net/wiki/Vgm2mid) - A bit inaccurate VGM to MIDI Converter but requires fixing the channel mapping using DAW.
+* [vgm2spc](https://www.smspower.org/Music/VGM2SPC) - Only works with PSG sounds.
 * [vgmplay](http://mjsstuf.x10host.com/pages/vgmPlay/vgmPlay.htm) - The famous VGM Player by Deadfish to convert any VGM files into Genesis ROM. (XGM Sound Driver)
 * [vgm2gbs](https://github.com/nununoisy/vgm2gbs) - converts Furnace VGM exports to gbs for hardware playback. (Game Boy)
 * [vgm2gbsfx](https://github.com/untoxa/VGM2GBSFX) - convert Furnace VGM exports to lightweight register commands for sound effects (Game Boy)
