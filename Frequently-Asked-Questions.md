@@ -1,5 +1,3 @@
-# frequently asked questions
-
 ## general
 
 ### how do I use Furnace?
