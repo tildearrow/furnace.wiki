@@ -1,4 +1,4 @@
-Furnace is an open-source chiptune tracker, meaning it's a music creation software that allows users to compose music using a tracker interface, specifically for emulating the sound chips of various retro game consoles and arcade systems. It's known for its large selection of supported sound chips and its compatibility with DefleMask, another popular chiptune tracker.
+Furnace is an open-source chiptune tracker, meaning it's a music creation software that allows users to compose music using a tracker interface, specifically for emulating the sound chips of various retro game consoles and arcade systems. It's known for its large selection of supported sound chips and its compatibility with DefleMask, another popular chiptune tracker. 
 Here's a more detailed breakdown
 ## Chiptune Tracker
 Furnace is a type of music software that uses a tracker interface, which is a method of sequencing music where notes and other musical data are entered into a grid-like structure. 
