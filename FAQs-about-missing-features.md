@@ -1,28 +1,28 @@
 Anything about how possible or likely it is for something to be implemented that has to do with the code has noobs and laymen in mind, those who can only make black-box inferences and have no familiarity or understanding of the code.
 
-Q: Multi-voice DAC support? (also covers 32X, Amiga softmixing, and YM2612 CH6 drivers other than DualPCM)
-A: Same question for adjusting the number of N163 voices. Preliminary though, in the form of the MiniMod driver for the GBA by having the "channel limit" slider, but it doesn't change the number of visible channels.
+- Q: Multi-voice DAC support? (also covers 32X, Amiga softmixing, and YM2612 CH6 drivers other than DualPCM)
+- A: Same question for adjusting the number of N163 voices. Preliminary though, in the form of the MiniMod driver for the GBA by having the "channel limit" slider, but it doesn't change the number of visible channels.
 
-Q: CVSD as a sample format?
-A: There's no real standard, and Williams/Bally uses specifically the Harris standard, which is mainly meant for military equipment. As for implementing, there's probably no official answer at the moment. 
+- Q: CVSD as a sample format?
+- A: There's no real standard, and Williams/Bally uses specifically the Harris standard, which is mainly meant for military equipment. As for implementing, there's probably no official answer at the moment. 
 
-Q: VST effects?
-A: It's being worked on in an although stale branch, referred to as patchbay effects. VST instruments aren't in mind, as only VST effects are in mind to simulate external DSP hardware, such as Bally's "say it again" board as used in Centaur.
+- Q: VST effects?
+- A: It's being worked on in an although stale branch, referred to as patchbay effects. VST instruments aren't in mind, as only VST effects are in mind to simulate external DSP hardware, such as Bally's "say it again" board as used in Centaur.
 
-Q: Hyper-obscure undocumented chip support?
-A: First, the datasheet containing at the very least register map must be found. Then, ideally a good emulator of it. If not, add months of creating an emulation core and testing it against the real hardware. That's how ESFMu was created.
+- Q: Hyper-obscure undocumented chip support?
+- A: First, the datasheet containing at the very least register map must be found. Then, ideally a good emulator of it. If not, add months of creating an emulation core and testing it against the real hardware. That's how ESFMu was created.
 
-Q: SF2 support?
-A: There's already keysplits via sample maps in the instrument editor, but specifically SF2 support is to be adequately answered.
+- Q: SF2 support?
+- A: There's already keysplits via sample maps in the instrument editor, but specifically SF2 support is to be adequately answered.
 
-Q: MIDI import and export?
-A: OpenMPT's SMF operations are iffy at best, and MIDI export is easier on OpenMPT because it's centered around the Amiga Paula and a few sample-centric IBM PC sequence formats, all of which are mostly no different and improve on the ProTracker MOD format. The only workaround so far is to convert from MIDI using OpenMPT and save it in a compatible format.
+- Q: MIDI import and export?
+- A: OpenMPT's SMF operations are iffy at best, and MIDI export is easier on OpenMPT because it's centered around the Amiga Paula and a few sample-centric IBM PC sequence formats, all of which are mostly no different and improve on the ProTracker MOD format. The only workaround so far is to convert from MIDI using OpenMPT and save it in a compatible format.
 
-Q: VGM import?
-A: VGM is a method of monitoring register writes at a high rate, which means the tempo is never specified either. VGM to MID converters only guess how to interpret the captured register writes, such as reconstructing patch data into instrument indices, or knowing when to capture frequency data as notes or portamento. There are a growing number of tools in the wiki pages.
+- Q: VGM import?
+- A: VGM is a method of monitoring register writes at a high rate, which means the tempo is never specified either. VGM to MID converters only guess how to interpret the captured register writes, such as reconstructing patch data into instrument indices, or knowing when to capture frequency data as notes or portamento. There are a growing number of tools in the wiki pages.
 
-Q: When will there be [weird and complex DAW-like feature or whatever Renoise has]?
-A: If you want everything right now, just use MAmidiMEmo on one of those DAWs. And people have been repeatedly saying "Furnace ain't no DAW", and it's being kept that way.
+- Q: When will there be [weird and complex DAW-like feature or whatever Renoise has]?
+- A: If you want everything right now, just use MAmidiMEmo on one of those DAWs. And people have been repeatedly saying "Furnace ain't no DAW", and it's being kept that way.
 
-Q: There's a markdown export feature, but why not a more intuitive serialization format like JSON and YAML for the modules and instruments as another way of doing .fur or .fui?
-A: The .fur format is its own binary format simply for size reasons.
+- Q: There's a markdown export feature, but why not a more intuitive serialization format like JSON and YAML for the modules and instruments as another way of doing .fur or .fui?
+- A: The .fur format is its own binary format simply for size reasons.
