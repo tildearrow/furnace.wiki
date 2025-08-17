@@ -1,4 +1,8 @@
-Anything about how possible or likely it is for something to be implemented that has to do with the code has noobs and laymen in mind, those who can only make black-box inferences and have no familiarity or understanding of the code.
+Anything about how possible or likely it is for something to be implemented may be answered with the following:
+- Everything is possible.
+- We don't know when will it be done, or how feasible/practical it is to.
+
+A list of examples follows.
 
 - Q: Multi-voice DAC support? (also covers 32X, Amiga softmixing, and YM2612 CH6 drivers other than DualPCM)
 - A: Same question for adjusting the number of N163 voices. Preliminary though, in the form of the MiniMod driver for the GBA by having the "channel limit" slider, but it doesn't change the number of visible channels.
