@@ -23,6 +23,7 @@ Furnace does not currently have a ROM export (it is planned for 0.7), but there 
 
 * [vgm2furnaceclipboard](https://notabug.org/nitrofurano/vgm2vortextracker/src/master/vgm2furnaceclipboard) - convert vgm into Furnace clipboard format (Multi)
 * [vgm2fui_OPM](https://github.com/ZoomTen/chipstuff/blob/master/furnace/vgm2fui_OPM.py) - extract YM2151 instruments from vgm as Furnace instruments (YM2151)
+* [vgm2fur](https://github.com/std282/vgm2fur) - **WORK IN PROGRESS**; convert vgm into .fur (currently only YM2612+SN76489)
 
 ## libraries
 
