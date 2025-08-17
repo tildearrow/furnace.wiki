@@ -5,13 +5,13 @@ Anything about how possible or likely it is for something to be implemented may 
 A list of examples follows.
 
 - Q: Multi-voice DAC support? (also covers 32X, Amiga softmixing, and YM2612 CH6 drivers other than DualPCM)
-- A: Same question for adjusting the number of N163 voices. Preliminary though, in the form of the MiniMod driver for the GBA by having the "channel limit" slider, but it doesn't change the number of visible channels.
+- A: Same question for adjusting the number of N163 voices. Preliminary though, in the form of the MinMod driver for the GBA by having the "channel limit" slider, but it doesn't change the number of visible channels.
 
 - Q: CVSD as a sample format?
 - A: There's no real standard, and Williams/Bally uses specifically the Harris standard, which is mainly meant for military equipment. As for implementing, there's probably no official answer at the moment. 
 
 - Q: VST effects?
-- A: It's being worked on in an although stale branch, referred to as patchbay effects. VST instruments aren't in mind, as only VST effects are in mind to simulate external DSP hardware, such as Bally's "say it again" board as used in Centaur.
+- A: It's being worked on in an although stale branch, referred to as patchbay effects. VST instruments aren't in mind, as only VST effects are in mind to simulate external DSP hardware, such as Bally's "say it again" board as used in Centaur. <!--are you sure patchbay fx will support vst fx?-->
 
 - Q: Hyper-obscure undocumented chip support?
 - A: First, the datasheet containing at the very least register map must be found. Then, ideally a good emulator of it. If not, add months of creating an emulation core and testing it against the real hardware. That's how ESFMu was created.
