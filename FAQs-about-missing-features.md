@@ -29,7 +29,7 @@ A list of examples follows.
 - A: NSF (same with HES, GBS, and others) is specifically ROM data, meaning it's in assembly language when in human-readable form. FamiTracker has a fork with NSF import, but FT has a tremendous difference in API and format data, and that's the biggest obstacle in making a furnace version for it.
 
 - Q: When will there be [weird and complex DAW-like feature or whatever Renoise has]?
-- A: If you want everything right now, just use MAmidiMEmo on one of those DAWs. And people have been repeatedly saying "Furnace ain't no DAW", and it's being kept that way.
+- A: If you want everything right now, MAmidiMEmo is the best solution, as it's best described as furnace but as a VST plugin. Furnace is not a DAW, and it's being kept that way for the same reasons as OpenMPT.
 
 - Q: There's a markdown export feature, but why not a more intuitive serialization format like JSON and YAML for the modules and instruments as another way of doing .fur or .fui?
 - A: The .fur format is its own binary format simply for size reasons.
