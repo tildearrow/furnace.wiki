@@ -1,6 +1,7 @@
 Anything about how possible or likely it is for something to be implemented may be answered with the following:
 - Everything is possible.
 - We don't know when will it be done, or how feasible/practical it is to.
+- Answers are meant to be understandable to the reader who doesn't know any coding and can only make black-box estimates of coding efforts.
 
 A list of examples follows.
 
