@@ -9,7 +9,6 @@
 - **Yamaha DX7**: Monotimbral, meaning only one unique instrument is active at a time, and 16 voices only means 16 instances of the same instrument.
 - **STMicro M114S (Amstrad CKX100, several European (mainly Italian) synthesizers and organs, Zaccaria pinballs as Mr. Game)**: Iffy emulation and only on PinMAME. Its main selling point is hardware-level wave morphing, which can already be done in the wavetable tab of the instrument editor.
 - **L7A1045 L6028 DSP-A (Akai MPC3000, Hyper Neo Geo 64)**: Explained down below.
-- **Yamaha YMW258-F GEW8, or Sega 315-5560 MultiPCM** (Yamaha TG100, a few Sega arcade systems): More than simply the OPL4 with only the PCM voices. Has a completely different register set and pinout, and is a ROMpler unlike the OPL4. The OPL4 can have instrument ROMs as used in PC sound cards, but it's also flexible like a regular sample chip, which includes the ability to set envelope parameters per channel on the fly.
 ## Computers and consoles
 - **Activision DPC and DPC+**: An accelerator embedded in a select few Atari 2600 cartridges which powers a sound engine that involves manipulating the TIA's volume registers. Reasons for ambiguity or not adding are to be written.
 - **Atari AMY**: 64-voice additive synthesizer with [complete docs](https://atarimuseum.ctrl-alt-rees.com/computers/8bits/xl/ASG/Chips/AMY/index.html), but no emulation material.
