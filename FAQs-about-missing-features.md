@@ -34,3 +34,6 @@ A list of examples follows.
 
 - Q: There's a markdown export feature, but why not a more intuitive serialization format like JSON and YAML for the modules and instruments as another way of doing .fur or .fui?
 - A: The .fur format is its own binary format simply for size reasons.
+
+- Q: No ASIO?
+- A: The ASIO SDK has a license that's not compatible with the GNU GPL license, which means that implementing it is refused for legal reasons.
