@@ -302,3 +302,25 @@ Files to modify:
 
     this step may not be necessary, as some effect number ranges have valid colors <!--TODO: reword-->
 </details>
+
+## Adding a new chip
+
+
+<details><summary>expand...</summary>
+Files to modify:
+
+- `src/engine/song.h`
+- `src/engine/dispatch.cpp`
+- `src/engine/sysDef.cpp`
+- `src/gui/guiConst.cpp`
+- `src/gui/presets.cpp`
+
+***
+1. Add the source code for your sound chip's emulation in `src/engine/platform/sound/` for your sound chip. If it's meant to be a folder, add the original folder with the source code.
+2. The easiest way of making a DivDispatch is to copy `src/engine/platform/pce.cpp` and rename the duplicate to something like `namehere.cpp`. Rename `DivPlatformPCE` to something different that starts with `DivPlatform`.
+3. Update `src/ending/song.h` to add the chip name as starting with `DIV_SYSTEM_`.
+4. Update `src/engine/dispatch.cpp` to support the new chip and create the instance of the new DivDispatch when used.
+5. Update `src/engine/sysDef.cpp` to define the new chip, its channels, effects, and description.
+6. Update `src/gui/guiConst.cpp` to add the new chip to the list, and update `src/gui/presets.cpp` as well.
+
+</details>
