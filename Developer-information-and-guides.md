@@ -331,7 +331,7 @@ Files to modify:
     1. TODO: FINISH
 -->
 1. Add the source code for your sound chip's emulation in `src/engine/platform/sound/` for your sound chip. If it's meant to be a folder, add the original folder with the source code.
-2. The easiest way of making a DivDispatch is to copy `src/engine/platform/pce.cpp` and rename the duplicate to something like `namehere.cpp`. Rename `DivPlatformPCE` to something different that starts with `DivPlatform`.
+2. The easiest way of making a DivDispatch is to copy `src/engine/platform/pce.cpp` and rename the duplicate to something like `namehere.cpp`. Rename the duplicated `DivPlatformPCE` to something different that starts with `DivPlatform`.
 3. Update `src/ending/song.h` to add the chip name as starting with `DIV_SYSTEM_`.
 4. Update `src/engine/dispatch.cpp` to support the new chip and create the instance of the new DivDispatch when used.
 5. Update `src/engine/sysDef.cpp` to define the new chip, its channels, effects, and description.
