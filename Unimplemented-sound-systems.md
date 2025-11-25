@@ -13,7 +13,7 @@
 - **Activision DPC and DPC+**: An accelerator embedded in a select few Atari 2600 cartridges which powers a sound engine that involves manipulating the TIA's volume registers. Reasons for ambiguity or not adding are to be written.
 - **Atari AMY**: 64-voice additive synthesizer with [complete docs](https://atarimuseum.ctrl-alt-rees.com/computers/8bits/xl/ASG/Chips/AMY/index.html), but no emulation material.
 - **Yamaha SCSP (Sega Saturn)**: Too overwhelming to understand or implement.
-- **Astrocade PSG**: Limited capabilities, and too few potential users. Mostly redundant with the Casio PV-100.
+- **Astrocade PSG**: Limited capabilities, and too few potential users. Mostly redundant with the Casio PV-1000.
 - **Mountain Computer Music System**: Barebones 16-voice wavetable synth of 8-bit 256-length waves, as a pair of sound cards for the Apple II. Only used in professional music production software, and easily imitated with an ES5503.
 - **Signetics 2636**: Used in the Century Electronics CVS arcade system and a few small home consoles. CVS games use pulse widths and other quirks.
 - **Yamaha YMF288 OPN3/EPSM**: Same as the YM2608, but without the ADPCM or CSM. Any importers or converters from FamiStudio or other sources should target their EPSM data to a YM2608.
