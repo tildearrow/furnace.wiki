@@ -9,6 +9,7 @@
 - **Yamaha DX7**: Monotimbral, meaning only one unique instrument is active at a time, and 16 voices only means 16 instances of the same instrument.
 - **STMicro M114S (Amstrad CKX100, several European (mainly Italian) synthesizers and organs, Zaccaria pinballs as Mr. Game)**: Iffy emulation and only on PinMAME. Its main selling point is hardware-level wave morphing, which can already be done in the wavetable tab of the instrument editor.
 - **L7A1045 L6028 DSP-A (Akai MPC3000, Hyper Neo Geo 64)**: Explained down below.
+- **Ensoniq ES5503 (Ensoniq ESQ-1, Apple IIGS, Sente Moonquake)**: Implemented on Furnace-B, a long-dead fork, but reasons for delaying adding it to the mainline have to do with needing an accelerator or secondary CPU to play resource-intensive music on a real Apple IIGS.
 ## Computers and consoles
 - **Activision DPC and DPC+**: An accelerator embedded in a select few Atari 2600 cartridges which powers a sound engine that involves manipulating the TIA's volume registers. Reasons for ambiguity or not adding are to be written.
 - **Atari AMY**: 64-voice additive synthesizer with [complete docs](https://atarimuseum.ctrl-alt-rees.com/computers/8bits/xl/ASG/Chips/AMY/index.html), but no emulation material.
