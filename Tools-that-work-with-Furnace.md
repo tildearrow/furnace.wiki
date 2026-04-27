@@ -7,6 +7,7 @@ Furnace does not currently have a ROM export (it is planned for 0.7), but there 
 * [furNES](https://github.com/AnnoyedArt1256/furNES) - a sound driver for the NES.
 * [furC64](https://github.com/AnnoyedArt1256/furC64) - a sound driver for the Commodore 64.
 * [furEPSM](https://github.com/HeeminTV/furEPSM) - a sound driver for the NES EPSM expansion.
+* [furVB](https://github.com/20Enderdude20/FurVB) - a sound driver for the Virtual Boy.
 * [Cygnals](https://github.com/joffb/cygnals) - a sound driver for WonderSwan.
 
 ## converters
