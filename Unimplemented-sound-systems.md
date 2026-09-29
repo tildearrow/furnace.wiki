@@ -13,16 +13,15 @@
 ## Computers and consoles
 - **Activision DPC and DPC+**: An accelerator embedded in a select few Atari 2600 cartridges which powers a sound engine that involves manipulating the TIA's volume registers. Reasons for ambiguity or not adding are to be written.
 - **Atari AMY**: 64-voice additive synthesizer with [complete docs](https://atarimuseum.ctrl-alt-rees.com/computers/8bits/xl/ASG/Chips/AMY/index.html), but no emulation material.
-- **Yamaha SCSP (Sega Saturn)**: Too overwhelming to understand or implement.
+- **Yamaha SCSP (Sega Saturn)**: Attempted in [#2853](https://github.com/tildearrow/furnace/pull/2853), but closed due to poor implementation and heavy AI usage.
 - **Astrocade PSG**: Limited capabilities, and too few potential users. Mostly redundant with the Casio PV-1000.
 - **Mountain Computer Music System**: Barebones 16-voice wavetable synth of 8-bit 256-length waves, as a pair of sound cards for the Apple II. Only used in professional music production software, and easily imitated with an ES5503.
 - **Signetics 2636**: Used in the Century Electronics CVS arcade system and a few small home consoles. CVS games use pulse widths and other quirks.
 - **Yamaha YMF288 OPN3/EPSM**: Same as the YM2608, but without the ADPCM or CSM. Any importers or converters from FamiStudio or other sources should target their EPSM data to a YM2608.
-- **OPP**: Differences between OPM and OPP are extremely insignificant.
 - **RCA CDP1869 (Cidelsa arcade games, Comx-35)**: Mostly the same as the TED
 ## Arcade and pinball
 - **Stern BSMT2000**: A TMS320C15 DSP with a different mask ROM, used as a 12-voice sample chip. Needs a ROM to work.
-- **Yamaha YMF271**: Same reason as SCSP, and also inferior emulation outside of PCM despite being in the VGM spec.
+- **Yamaha YMF271**: Inferior emulation outside of PCM despite being in the VGM spec.
 - **Capcom CPS3**: Probably the same as QSound, or mostly.
 - **Galaxian custom sound and derivatives like in Sigma's "Spiders!" and SNK6502 games**: Explained at [Plogue's blog post](https://ploguechipsounds.blogspot.com/2012/09/galaxians-digital-oscillator-explained.html), while the others are hardwired analog circuits. Pong is the only exception to such thing not being added, and it was added as a joke. Plogue Chipsounds has a few of these systems (Galaxian, Donkey Kong, Zaxxon, Phoenix). The planned patchbay feature (a node editor) could have VST effects (as DSPs) and abstract circuits, making it likely to allow recreating such circuits yourself.
 - **OKI MSM5205**: Planned. A predecessor to the 6258 used in the X68000.
